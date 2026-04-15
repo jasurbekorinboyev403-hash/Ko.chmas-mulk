@@ -1,0 +1,210 @@
+:root {
+  --bg: #f6f1e8;
+  --panel: rgba(255, 252, 247, 0.92);
+  --panel-strong: #fffaf0;
+  --text: #1d1d1b;
+  --muted: #5f5a54;
+  --line: rgba(29, 29, 27, 0.12);
+  --accent: #0e6b50;
+  --accent-2: #d98b2b;
+  --danger: #b33a3a;
+  --shadow: 0 18px 40px rgba(34, 29, 19, 0.12);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(217, 139, 43, 0.16), transparent 26%),
+    radial-gradient(circle at top right, rgba(14, 107, 80, 0.15), transparent 24%),
+    linear-gradient(135deg, #f8f4eb 0%, #efe3d2 48%, #e9dfd2 100%);
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-size: 0.78rem;
+  margin: 0 0 12px;
+}
+
+h1, h2 { margin: 0 0 12px; }
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: 0.92;
+}
+
+.lead, .hint, .footer, .details.empty { color: var(--muted); }
+
+.hero-card, .panel {
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.status-row, .action-row, .lookup-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(14, 107, 80, 0.1);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.badge.chain {
+  background: rgba(217, 139, 43, 0.14);
+  color: #8b5311;
+}
+
+.notice {
+  min-height: 24px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  background: rgba(255, 253, 249, 0.65);
+}
+
+.notice.success {
+  color: var(--accent);
+  border-style: solid;
+}
+
+.notice.error {
+  color: var(--danger);
+  border-style: solid;
+}
+
+.mono { font-family: "Courier New", monospace; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stats, .lookup, .timeline-panel { grid-column: 1 / -1; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stats-grid article,
+.property-grid article,
+.doc-card,
+.timeline-item {
+  padding: 14px;
+  background: var(--panel-strong);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+.stats-grid span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.stats-grid strong { font-size: 2rem; }
+.stack, .timeline, .property-card { display: grid; gap: 10px; }
+
+input, select, button {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  background: #fffdf9;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+.details {
+  padding: 16px;
+  background: var(--panel-strong);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.timeline-item header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(14, 107, 80, 0.12);
+  color: var(--accent);
+  font-size: 0.86rem;
+}
+
+.tag.warn {
+  background: rgba(179, 58, 58, 0.12);
+  color: var(--danger);
+}
+
+.footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 920px) {
+  .hero, .grid, .property-grid, .stats-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RealEstate Chain DApp</title>
+    <meta
+      name="description"
+      content="Ko‘chmas mulkni blockchain orqali ro‘yxatdan o‘tkazish, verifikatsiya qilish va tarixini ko‘rish uchun web3 dashboard."
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.umd.min.js" defer></script>
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Web3 ko‘chmas mulk savdosi</p>
+          <h1>RealEstate Chain</h1>
+          <p class="lead">
+            Uy, yer va ofis mulklarini blockchain’da ro‘yxatdan o‘tkazing, egasini tekshiring,
+            hujjatlarni saqlang va to‘liq tarixni ko‘ring.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="status-row">
+            <span id="modeBadge" class="badge demo">Demo rejim</span>
+            <span id="walletAddress" class="mono">Hamyon ulanmagan</span>
+          </div>
+          <div class="action-row">
+            <button id="connectWalletBtn" class="primary" type="button">Wallet ulash</button>
+            <input id="contractAddressInput" placeholder="0x... Contract address" />
+            <button id="activateChainBtn" type="button">On-chain faollashtirish</button>
+            <button id="resetDemoBtn" type="button">Demo reset</button>
+          </div>
+          <p class="hint">
+            Demo rejim darhol ishlaydi. Contract’ni Sepolia yoki Base Sepolia ga deploy
+            qilsangiz, shu yerga address kiriting.
+          </p>
+          <div id="appNotice" class="notice" aria-live="polite"></div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel stats">
+          <h2>Tizim ko‘rsatkichi</h2>
+          <div class="stats-grid">
+            <article><span>Aktiv mulklar</span><strong id="statProperties">0</strong></article>
+            <article><span>Yuklangan hujjatlar</span><strong id="statDocuments">0</strong></article>
+            <article><span>Transferlar</span><strong id="statTransfers">0</strong></article>
+            <article><span>Verifikatsiyalar</span><strong id="statVerified">0</strong></article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Mulkni ro‘yxatdan o‘tkazish</h2>
+          <form id="registerForm" class="stack">
+            <select name="propertyType" required>
+              <option value="House">Uy</option>
+              <option value="Land">Yer</option>
+              <option value="Office">Ofis</option>
+            </select>
+            <input name="cadastralNumber" placeholder="Kadastr raqami" required />
+            <input name="physicalAddress" placeholder="Manzil" required />
+            <input name="areaSqM" type="number" min="1" placeholder="Maydoni (m²)" required />
+            <input name="metadataURI" placeholder="Metadata URI yoki IPFS link" />
+            <button class="primary" type="submit">Ro‘yxatdan o‘tkazish</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Egasini tekshirish</h2>
+          <form id="verifyForm" class="stack">
+            <input name="propertyId" type="number" min="1" placeholder="Property ID" required />
+            <select name="approved">
+              <option value="true">Tasdiqlash</option>
+              <option value="false">Rad etish</option>
+            </select>
+            <input name="note" placeholder="Izoh" required />
+            <button type="submit">Verifikatsiya qilish</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Mulkni o‘tkazish</h2>
+          <form id="transferForm" class="stack">
+            <input name="propertyId" type="number" min="1" placeholder="Property ID" required />
+            <input name="newOwner" placeholder="Yangi egasi (0x...)" required />
+            <input name="salePrice" type="number" min="0" placeholder="Narxi" required />
+            <input name="note" placeholder="Bitim izohi" required />
+            <button type="submit">Transfer qilish</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Hujjatni blockchain’ga bog‘lash</h2>
+          <form id="documentForm" class="stack">
+            <input name="propertyId" type="number" min="1" placeholder="Property ID" required />
+            <input name="name" placeholder="Hujjat nomi" required />
+            <input name="documentURI" placeholder="IPFS / Arweave / HTTPS link" required />
+            <input name="documentHash" placeholder="0x... hujjat hash" required />
+            <button type="submit">Hujjat qo‘shish</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Kirish huquqlarini belgilash</h2>
+          <form id="accessForm" class="stack">
+            <input name="propertyId" type="number" min="1" placeholder="Property ID" required />
+            <input name="account" placeholder="0x... account" required />
+            <select name="permissionAction">
+              <option value="grant">Ruxsat berish</option>
+              <option value="revoke">Ruxsatni olib tashlash</option>
+            </select>
+            <button type="submit">Saqlash</button>
+          </form>
+        </section>
+
+        <section class="panel lookup">
+          <h2>Mulk tarixi va ma’lumotlari</h2>
+          <form id="lookupForm" class="lookup-bar">
+            <input name="propertyId" type="number" min="1" placeholder="Property ID kiriting" required />
+            <button class="primary" type="submit">Qidirish</button>
+          </form>
+          <div id="propertyDetails" class="details empty">Hozircha tanlangan mulk yo‘q.</div>
+        </section>
+
+        <section class="panel timeline-panel">
+          <h2>So‘nggi faoliyat</h2>
+          <div id="activityFeed" class="timeline"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Deploy uchun mos: GitHub Pages, Netlify, Vercel, Cloudflare Pages.</p>
+        <a href="./README.md">README ochish</a>
+      </footer>
+    </div>
+  </body>
+</html>
